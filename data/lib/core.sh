@@ -514,6 +514,43 @@ cs_http() {
     [[ -n "$body" ]]   && cargs+=(--data-binary "$body")
     [[ -n "$bfile" ]]  && cargs+=(--data-binary "@$bfile")
     local h; for h in "${hdrs[@]}"; do [[ -n "$h" ]] && cargs+=(-H "$h"); done
+
+    # CS_EXTRA_HEADERS — the headers a gateway demands on every request.
+    #
+    # A single-tenant API that refuses a request for a missing `trace-id`,
+    # `country-code` or `x-api-version` turns every module that does not send
+    # one into a false negative: each route answers 400, the scan finds nothing,
+    # and the report says the surface is closed. Teaching 49 call sites a new
+    # flag is not the fix; one list every request appends is.
+    #
+    # Value: `;`-separated `Name: value` pairs.  Example:
+    #   CS_EXTRA_HEADERS='trace-id: 00000000-0000-4000-8000-000000000000; country-code: FR'
+    #
+    # An extra never replaces a header the caller set: sending the same header
+    # twice is a different request, not a superset of it, and a duplicated
+    # Authorization is rejected by more gateways than it satisfies. The caller
+    # wins on a name collision.
+    if [[ -n "${CS_EXTRA_HEADERS:-}" ]]; then
+        local -a _xn=()
+        local _x _k _n _skip
+        for _x in "${hdrs[@]}"; do [[ -n "$_x" ]] && _xn+=("${_x%%:*}"); done
+        [[ -n "$token"  ]] && _xn+=(authorization)
+        [[ -n "$ctype"  ]] && _xn+=(content-type)
+        [[ -n "$ua"     ]] && _xn+=(user-agent)
+        [[ -n "$cookie" ]] && _xn+=(cookie)
+        while IFS= read -r _x; do
+            _x="${_x%$'\r'}"
+            [[ -n "${_x//[[:space:]]/}" ]] || continue
+            _k="${_x%%:*}"
+            [[ "$_x" == *:* ]] || continue          # not a header, ignore it
+            _skip=0
+            for _n in "${_xn[@]}"; do
+                [[ "${_n,,}" == "${_k,,}" ]] && { _skip=1; break; }
+            done
+            (( _skip )) || cargs+=(-H "$_x")
+        done < <(printf '%s' "$CS_EXTRA_HEADERS" | tr ';' '\n')
+    fi
+
     cargs+=(--url "$url")
 
     meta="$(curl "${cargs[@]}" 2>"$errf")"; rc=$?

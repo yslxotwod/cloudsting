@@ -437,6 +437,7 @@ standalone, carries its own `--selftest`, and writes TSV.
 | `66_webhook_sig` | The signature nobody checked — the control runs first, so `checked` means something | 47 checks |
 | `67_token_refresh` | The token that outlives the logout — rotation, replay and revocation, measured | 51 checks |
 | `78_replay_nonce` | The request that still works the second time — check-then-act and the missing nonce store | 37 checks |
+| `79_soap` | The SOAP service that answers without credentials — WSDL inventory, anonymous calls, response-code oracles, parameter injection | 45 checks |
 | `69_bfuzz` | The value the schema forbids — what the protobuf decoder accepts, the handler believes | 45 checks |
 | `70_spec_diff` | What changed between two specs, and which change added a door nobody locked | 44 checks |
 | `71_logic` | The rule nobody wrote down — a valid request in the wrong order, and the arithmetic that follows it | 37 checks |

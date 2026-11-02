@@ -260,6 +260,9 @@ static const ModuleDefinition module_fallback[] = {
     { "78_replay_nonce", "Replay & Nonce", "WEBAPI",
       "view-refresh-symbolic",
       "The request that still works the second time" },
+    { "79_soap", "SOAP / WSDL", "WEBAPI",
+      "document-open-symbolic",
+      "The service that answers without credentials" },
     { "69_bfuzz", "Binary Fuzz", "WEBAPI",
       "applications-engineering-symbolic",
       "The value the schema forbids" },
@@ -3200,6 +3203,25 @@ static const PageSpec console_pages[] = {
       "20_console_hijack.sh" },
 };
 
+static const PageSpec soap_pages[] = {
+    { "Overview", "dialog-information-symbolic", NULL },
+    { "Inventory", "document-open-symbolic",
+      "#WHAT THE CONTRACT DECLARES|--info:WSDL URL or file — operations, types and policy"
+      "|--ops:Operation inventory from a WSDL"
+      "|--envelope:A zero-argument SOAP envelope for one operation",
+      "79_soap.sh" },
+    { "Calls", "network-transmit-receive-symbolic",
+      "#WHAT ACTUALLY ANSWERS|--anon:Anonymous operations the service accepts without auth"
+      "|--call:A single call — advantage of measuring what you send"
+      "|--oracle:Response-code difference between an absent and a present element"
+      "|--inject:Parameter injection with a server the result is sent to",
+      "79_soap.sh" },
+    { "Reference", "view-list-symbolic",
+      "#TABLES|--list:Operations and parameter shapes, verbatim from the WSDL"
+      "|--status-tsv:Module status",
+      "79_soap.sh" },
+};
+
 /* ---- Master spec table ---- */
 static const ModuleSpec module_specs[] = {
     { "00_deps", S("00_deps.sh"),
@@ -3355,6 +3377,9 @@ static const ModuleSpec module_specs[] = {
     { "78_replay_nonce", S("78_replay_nonce.sh"),
       "Replay & Nonce", "The request that still works the second time — check-then-act and the missing nonce store.",
       replay_pages, G_N_ELEMENTS(replay_pages) },
+    { "79_soap", S("79_soap.sh"),
+      "SOAP / WSDL", "A SOAP service that answers without credentials — the contract declares one thing and the endpoint measures another.",
+      soap_pages, G_N_ELEMENTS(soap_pages) },
     { "69_bfuzz", S("69_bfuzz.sh"),
       "Binary Fuzz", "The value the schema forbids — what the decoder accepts, the handler believes.",
       bfuzz_pages, G_N_ELEMENTS(bfuzz_pages) },
