@@ -34,3 +34,11 @@ module 19 --relay "$TARGET"
 # and an exposed mailbox list is an identity list, which is what the rest of
 # this playbook then tries against
 module 19 --enum "$TARGET"
+
+# the console is where every other credential in this playbook is created, and
+# its session is a bearer cookie in a browser profile that no key inventory
+# lists: read what is on the host before assuming the API keys are the whole story
+module 20 --scan
+
+# the same question for the caches that are not in a browser
+module 20 --tokens

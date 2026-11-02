@@ -346,6 +346,7 @@ standalone, carries its own `--selftest`, and writes TSV.
 | `01_cred_validate` | Identify a credential from its shape, validate it offline, probe it live — cloud keys and 23 telco vendor auth oracles | 19 checks |
 | `08_secrets_scan` | Key and token patterns in files, directories and streams | 12 checks |
 | `17_secret_stores` | The managed stores the workload reads at boot — what this identity can list, and which stores answer without a token | 83 checks |
+| `20_console_hijack` | The console session in a browser profile — live cookies, saved logins and SSO caches, named and expiring, never printed | 93 checks |
 
 #### Surface
 
@@ -566,6 +567,8 @@ Each module's own `--help` is the authority; this is the map.
                      --read --selftest --state --status-tsv --surface
 19_mail_auth         --domain --enum --help --menu --providers --relay --selectors
                      --selftest --spoof --status-tsv
+20_console_hijack    --browsers --classify --cookies --durations --grab --help --logins
+                     --menu --providers --scan --selftest --status-tsv --tokens
 
 ### Not built yet
 

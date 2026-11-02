@@ -284,6 +284,9 @@ static const ModuleDefinition module_fallback[] = {
     { "19_mail_auth", "Mail Authentication", "ATTRITION",
       "mail-send-symbolic",
       "The domain anyone can send as, and the relay that forwards for strangers" },
+    { "20_console_hijack", "Console Hijack", "CREDS",
+      "security-high-symbolic",
+      "The browser session no key inventory has ever heard of" },
 };
 
 /* Category → icon. A registry row carries no icon column: the category
@@ -3176,6 +3179,27 @@ static const PageSpec mail_pages[] = {
       "19_mail_auth.sh" },
 };
 
+static const PageSpec console_pages[] = {
+    { "Overview", "dialog-information-symbolic", NULL },
+    { "Stores", "security-high-symbolic",
+      "#WHAT THIS HOST CARRIES|~--scan:Profiles, stores and live console sessions"
+      "|~--cookies:One store, provider by provider"
+      "|~--logins:Saved console logins, and whether a password is stored",
+      "20_console_hijack.sh" },
+    { "Tokens", "dialog-password-symbolic",
+      "#NOT IN A BROWSER|~--tokens:SSO caches, gcloud, msal, kubeconfig oidc"
+      "|~--grab:Copy one store out, with its fingerprint",
+      "20_console_hijack.sh" },
+    { "Classify", "applications-engineering-symbolic",
+      "#NAME AN ARTIFACT|~--classify:A session artifact, named and redacted",
+      "20_console_hijack.sh" },
+    { "Reference", "view-list-symbolic",
+      "#TABLES|--durations:Session lifetimes, and whether they bind an address"
+      "|--providers:Console hosts|--browsers:The browser table"
+      "|--status-tsv:Module status",
+      "20_console_hijack.sh" },
+};
+
 /* ---- Master spec table ---- */
 static const ModuleSpec module_specs[] = {
     { "00_deps", S("00_deps.sh"),
@@ -3370,6 +3394,9 @@ static const ModuleSpec module_specs[] = {
     { "19_mail_auth", S("19_mail_auth.sh"),
       "Mail Authentication", "The domain anyone can send as — SPF, DMARC and DKIM measured against what a receiver does with them, plus the relay and the mailboxes.",
       mail_pages, G_N_ELEMENTS(mail_pages) },
+    { "20_console_hijack", S("20_console_hijack.sh"),
+      "Console Hijack", "An API key is scoped and revocable; the console session in a browser profile is neither, and it is the credential with the widest reach.",
+      console_pages, G_N_ELEMENTS(console_pages) },
 };
 
 

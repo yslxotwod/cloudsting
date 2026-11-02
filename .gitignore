@@ -7,3 +7,4 @@ state
 # a stray "-" appears when a tool is handed "-" as an output path
 # (curl --output -, some fuzzers) and writes a file instead of stdout
 -
+__pycache__/
